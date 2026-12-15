@@ -10,6 +10,10 @@
 #   ramdisk, bootconfig) and waits 20 s; see probe/AblProbe.c.
 #   SKIP_DXE="Name ...": leave these Qualcomm drivers out (experiments;
 #   the image gets a -skip suffix).
+#   RECOVERY=1: footer for the 100 MiB recovery_a partition instead of
+#   boot_a (-recovery suffix), for Canoe's \boot.efi ABL copy that loads
+#   recovery_a as boot (nx809j-mainline uefi/canoe/abl-boot-from-recovery.py).
+#   Use with SKIP_DXE=TzDxe so Linux can register TrustZone listeners.
 #
 # Needs (paths can be overridden):
 #   UEFI_IMG  the phone's uefi_a partition (its Qualcomm drivers; never in git)
@@ -31,6 +35,10 @@ target=${1:-RELEASE}
 img=$top/out/Mu-nx809j.img
 [ "${ABL_PROBE:-0}" = 1 ] && img=$top/out/Mu-nx809j-probe.img
 [ -n "${SKIP_DXE:-}" ] && img=${img%.img}-skip.img
+part=boot part_size=100663296
+if [ "${RECOVERY:-0}" = 1 ]; then
+	img=${img%.img}-recovery.img part=recovery part_size=104857600
+fi
 
 # Our package, config and DTB inside the Mu tree
 mkdir -p "$mu/Platforms/ZTE"
@@ -88,8 +96,8 @@ fi
 mkdir -p "$top/out"
 cp Mu-nx809j.img "$img"
 "$avbtool" add_hash_footer \
-	--image "$img" --partition_name boot \
-	--partition_size 100663296 --algorithm NONE \
+	--image "$img" --partition_name "$part" \
+	--partition_size "$part_size" --algorithm NONE \
 	--prop com.android.build.boot.os_version:16 \
 	--prop com.android.build.boot.security_patch:2026-08-01
 ls -l "$img"
