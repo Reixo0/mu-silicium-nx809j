@@ -43,6 +43,7 @@
   INF Binaries/nx809j/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
 
   INF FatPkg/EnhancedFatDxe/Fat.inf
+  INF Ext4Pkg/Ext4Dxe/Ext4Dxe.inf
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
   INF Binaries/nx809j/QcomPkg/Drivers/UFSDxe/UFSDxe.inf

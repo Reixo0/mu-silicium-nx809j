@@ -43,6 +43,7 @@ fi
 # Our package, config and DTB inside the Mu tree
 mkdir -p "$mu/Platforms/ZTE"
 ln -sfn "$top/nx809jPkg" "$mu/Platforms/ZTE/nx809jPkg"
+ln -sfn "$top/Ext4Pkg" "$mu/Ext4Pkg"
 ln -sf "$top/nx809j.toml" "$mu/Resources/Configs/nx809j.toml"
 cp "$dtb" "$top/nx809jPkg/FdtBlob/kaanapali-nubia-nx809j.dtb"
 # Appended to the kernel for ABL's board matching (ABL on this phone passes

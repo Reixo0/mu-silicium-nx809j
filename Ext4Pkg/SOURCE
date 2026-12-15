@@ -1,0 +1,7 @@
+Upstream: tianocore/edk2-platforms Features/Ext4Pkg at commit 6d464976b8eb.
+Changed for Mu-Silicium, which has no RedfishPkg: Library/BaseUcs2Utf8Lib and
+Include/Library/BaseUcs2Utf8Lib.h come from tianocore/edk2 RedfishPkg at commit
+2e78864df4b2 (LIBRARY_CLASS renamed to BaseUcs2Utf8Lib, its package Ext4Pkg), and
+Ext4Dxe.inf uses Ext4Pkg.dec instead of RedfishPkg.dec. BSD-2-Clause-Patent.
+Ext4Dxe/File.c: opening a missing file with EFI_FILE_MODE_CREATE returns
+EFI_WRITE_PROTECTED instead of EFI_NOT_FOUND (systemd-boot printed a red random-seed error).

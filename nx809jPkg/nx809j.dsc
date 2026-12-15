@@ -80,8 +80,20 @@
   #
   ConfigurationMapLib|nx809jPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
+  # Ext4Dxe
+  OrderedCollectionLib|MdePkg/Library/BaseOrderedCollectionRedBlackTreeLib/BaseOrderedCollectionRedBlackTreeLib.inf
+  BaseUcs2Utf8Lib|Ext4Pkg/Library/BaseUcs2Utf8Lib/BaseUcs2Utf8Lib.inf
+
 [Components]
   #
   # ACPI Tables
   #
   #nx809j/AcpiTables.inf
+
+  # ext4: Linux-only installs keep systemd-boot and the kernel in /boot of
+  # the root file system on userdata
+  Ext4Pkg/Ext4Dxe/Ext4Dxe.inf {
+    <PcdsFixedAtBuild>
+      # errors and warnings only: the DEBUG_FS lines paint over the boot menu
+      gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000002
+  }
